@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 126" preserveAspectRatio="none" fill="none">
+  <defs><path id="lane" d="M0 76C116 35 288 76 402 1"/></defs>
+  <use href="#lane" stroke="#ff429f" stroke-width="3"/>
+  <g stroke="#fff" stroke-opacity=".34">
+    <use href="#lane" y="13"/><use href="#lane" y="26"/><use href="#lane" y="39"/><use href="#lane" y="52"/>
+    <use href="#lane" y="65"/><use href="#lane" y="78"/><use href="#lane" y="91"/>
+  </g>
+</svg>

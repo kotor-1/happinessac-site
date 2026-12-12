@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>クラス・会費 | HappinessAC</title>
 <meta name="description" content="HappinessACのクラスと会費。秦野・大和エリアの曜日・時間・会費をエリア別にまとめています。金曜日の平塚クラスは2027年春ごろ開講予定です。">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#091A19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HappinessAC">
 <meta property="og:title" content="クラス・会費 | HappinessAC">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261018">
+<link rel="stylesheet" href="assets/site.css?v=20261212r3">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Google tag (gtag.js) -->
@@ -37,10 +37,13 @@
 <header class="site-header" id="top" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="index.html">
-      <span class="brand__mark">HAPPINESS<b>AC</b></span>
-      <span class="brand__sub">神奈川・秦野／大和 ジュニア陸上クラブ</span>
+      <img class="brand__logo" src="images/happiness-logo.png" alt="HappinessAC" width="822" height="305">
+      <span class="brand__sub">神奈川・秦野／大和<br>ジュニア陸上クラブ</span>
     </a>
-    <nav class="global-nav" aria-label="メインメニュー">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く" hidden>
+      <span></span><span></span>
+    </button>
+    <nav class="global-nav" id="site-menu" aria-label="メインメニュー">
       <div class="tabs-nav">
         <a href="index.html">トップ</a>
         <a href="classes.html" aria-current="page">クラス・会費</a>
@@ -370,7 +373,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><span class="brand__mark">HAPPINESS<b>AC</b></span></a>
+        <a class="brand" href="index.html"><img class="brand__logo" src="images/happiness-logo.png" alt="HappinessAC" width="822" height="305"></a>
         <p class="footer-brand__text">神奈川県（秦野・大和）ジュニア陸上クラブ</p>
         <div class="footer-actions">
           <a class="btn btn--primary btn--sm" href="https://form.run/@happiness-ac--1611570580" target="_blank" rel="noopener">体験・問い合わせフォーム</a>
@@ -414,6 +417,6 @@
   </ul>
 </nav>
 
-<script src="assets/site.js?v=20261018" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/site.js?v=20261212r3" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

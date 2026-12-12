@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HappinessAC | 神奈川・秦野/大和のジュニア陸上クラブ</title>
 <meta name="description" content="神奈川県（秦野・大和）のジュニア陸上クラブ HappinessAC。「身体の使い方」で走りは変わる。小学生から実業団までの一貫指導で、毎年全国大会へ選手を輩出しています。">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#091A19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HappinessAC">
 <meta property="og:title" content="HappinessAC | 神奈川・秦野/大和のジュニア陸上クラブ">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261018">
+<link rel="stylesheet" href="assets/site.css?v=20261212r3">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Google tag (gtag.js) -->
@@ -37,10 +37,13 @@
 <header class="site-header" id="top" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="index.html">
-      <span class="brand__mark">HAPPINESS<b>AC</b></span>
-      <span class="brand__sub">神奈川・秦野／大和 ジュニア陸上クラブ</span>
+      <img class="brand__logo" src="images/happiness-logo.png" alt="HappinessAC" width="822" height="305">
+      <span class="brand__sub">神奈川・秦野／大和<br>ジュニア陸上クラブ</span>
     </a>
-    <nav class="global-nav" aria-label="メインメニュー">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く" hidden>
+      <span></span><span></span>
+    </button>
+    <nav class="global-nav" id="site-menu" aria-label="メインメニュー">
       <div class="tabs-nav">
         <a href="index.html" aria-current="page">トップ</a>
         <a href="classes.html">クラス・会費</a>
@@ -57,22 +60,24 @@
   <!-- ===== ヒーロー ===== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
-      <div class="hero__copy">
+      <div class="hero__meta">
         <p class="eyebrow">Junior Athletics Club</p>
         <p class="hero__place">神奈川県（秦野・大和）ジュニア陸上クラブ</p>
-        <h1 class="hero__title" id="hero-title">「身体の使い方」で、<br><span class="tape">走りは変わる。</span></h1>
+      </div>
+      <h1 class="hero__title" id="hero-title"><span>「身体の使い方」で、</span><span class="tape">走りは変わる。</span></h1>
+      <div class="hero__copy">
         <p class="hero__lead">小学生から実業団までの一貫指導で、<br>未来へ加速する。</p>
-        <p class="hero__proof">毎年、全国大会へ選手を輩出</p>
+        <p class="hero__proof"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h5l4 7 4-7h5l-6 10M3 2l6 10"/><circle cx="12" cy="16" r="6"/><circle cx="12" cy="16" r="1.6"/></svg>毎年、全国大会へ選手を輩出</p>
         <div class="btn-row hero__actions">
           <a class="btn btn--primary" href="contact.html">体験・問い合わせ<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--ghost" href="classes.html">クラス・会費を見る</a>
         </div>
       </div>
       <figure class="hero__media">
-        <img src="images/taiken-hero.jpg" width="700" height="685" alt="芝生の上で一斉にスタートする練習風景" fetchpriority="high">
+        <img src="images/taiken-group.jpg" width="1160" height="600" alt="練習後に集まったHappinessACの子どもたちとコーチ" fetchpriority="high">
       </figure>
+      <div class="hero__lanes" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     </div>
-    <div class="hero__lanes" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
   </section>
 
   <!-- ===== お知らせ（大事なこと） ===== -->
@@ -331,7 +336,7 @@
         <p class="join__note">※無理な勧誘は一切いたしません。LINEは気軽に質問OKです。</p>
       </div>
       <figure class="join__media">
-        <img src="images/taiken-group.jpg" width="1160" height="600" alt="練習後に集まったHappinessACの子どもたちとコーチ" loading="lazy">
+        <img src="images/taiken-hero.jpg" width="700" height="685" alt="芝生の上で一斉にスタートする練習風景" loading="lazy">
       </figure>
     </div>
   </section>
@@ -341,7 +346,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html"><span class="brand__mark">HAPPINESS<b>AC</b></span></a>
+        <a class="brand" href="index.html"><img class="brand__logo" src="images/happiness-logo.png" alt="HappinessAC" width="822" height="305"></a>
         <p class="footer-brand__text">神奈川県（秦野・大和）ジュニア陸上クラブ</p>
         <div class="footer-actions">
           <a class="btn btn--primary btn--sm" href="https://form.run/@happiness-ac--1611570580" target="_blank" rel="noopener">体験・問い合わせフォーム</a>
@@ -385,7 +390,7 @@
   </ul>
 </nav>
 
-<script src="assets/site.js?v=20261018" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/site.js?v=20261212r3" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script async src="https://www.instagram.com/embed.js"></script>
 <script async defer src="https://apis.google.com/js/platform.js"></script>
 </body>

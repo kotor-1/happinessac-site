@@ -114,6 +114,35 @@
   /* ---------- ヘッダーの影 ---------- */
   var header = document.querySelector('[data-header]');
   if (header) {
+    // 下部の固定タブは、JavaScript が無効でも利用できます。
+    var toggle = header.querySelector('.menu-toggle');
+    var menu = header.querySelector('.global-nav');
+    if (toggle && menu) {
+      var largeScreen = window.matchMedia('(min-width: 960px)');
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        menu.classList.toggle('is-open', open);
+      }
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      function closeOutside(e) {
+        if (!header.contains(e.target) && menu.classList.contains('is-open')) setMenu(false);
+      }
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
+      menu.addEventListener('click', function () { setMenu(false); });
+      window.addEventListener('pageshow', function () { setMenu(false); });
+      if (largeScreen.addEventListener) largeScreen.addEventListener('change', function () { setMenu(false); });
+    }
     var ticking = false;
     var update = function () {
       header.classList.toggle('is-scrolled', window.scrollY > 4);
