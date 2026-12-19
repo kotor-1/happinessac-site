@@ -18,7 +18,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/opening.css?v=20261220">
+<script>
+/* オープニングを出すかどうかを、画面が描かれる前に決める。
+   出すのは、ブラウザを開いて最初にトップページを見た1回だけ。
+   「視差効果を減らす」設定の人と、ページの途中（#about など）へ直接来た人には出さない。 */
+(function (root) {
+  root.classList.add('js');
+  try {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (location.hash.length > 1) return;
+    if (sessionStorage.getItem('hac.opening') === '1') return;
+    sessionStorage.setItem('hac.opening', '1');
+    root.classList.add('intro-on', 'intro-wait');
+    // 何かあっても、ページが見えないまま・動かせないままにはしない
+    setTimeout(function () { root.classList.add('intro-run'); }, 1500);
+    setTimeout(function () { root.classList.remove('intro-on'); }, 7000);
+  } catch (e) {}
+})(document.documentElement);
+</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PE6EF6C0FT"></script>
@@ -31,6 +49,55 @@
 </script>
 </head>
 <body>
+<!-- ===== オープニング（最初の1回だけ。画面を押すと飛ばせる） ===== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <div class="intro__lanes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="intro__type intro__type--a"><span>HAPPINESS ATHLETE CLUB HAPPINESS ATHLETE CLUB HAPPINESS</span></p>
+    <p class="intro__type intro__type--b"><span>ATHLETE CLUB HAPPINESS ATHLETE CLUB HAPPINESS ATHLETE</span></p>
+    <div class="intro__mark">
+      <div class="intro__logo-wrap">
+        <img class="ghost ghost--2" src="images/happiness-logo.png" alt="" width="822" height="305">
+        <img class="ghost ghost--1" src="images/happiness-logo.png" alt="" width="822" height="305">
+        <img class="intro__logo" src="images/happiness-logo.png" alt="" width="822" height="305">
+      </div>
+      <p class="intro__sub">JUNIOR ATHLETICS CLUB</p>
+    </div>
+    <p class="intro__skip">スキップ »</p>
+  </div>
+  <div class="intro__flood"></div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, el = document.getElementById('intro');
+  if (!el) return;
+  if (!root.classList.contains('intro-on')) { el.parentNode.removeChild(el); return; }
+  var ended = false, started = false;
+  function remove() { if (el.parentNode) el.parentNode.removeChild(el); root.classList.remove('intro-skip'); }
+  function end(skipped) {
+    if (ended) return;
+    ended = true;
+    root.classList.remove('intro-on');
+    // 飛ばした時は、幕をすっと消して、下のページをすぐ見せる
+    if (skipped) { root.classList.add('intro-skip'); root.classList.remove('intro-wait'); setTimeout(remove, 320); }
+    else remove();
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    root.classList.add('intro-run');
+    setTimeout(function () { end(false); }, 2750);
+  }
+  el.addEventListener('click', function () { end(true); });
+  document.addEventListener('keydown', function onKey(e) {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { document.removeEventListener('keydown', onKey); end(true); }
+  });
+  // ロゴの画像が届いてから始める（待つのは最大0.6秒）
+  var logo = el.querySelector('.intro__logo');
+  if (logo.complete) start();
+  else { logo.addEventListener('load', start); logo.addEventListener('error', start); setTimeout(start, 600); }
+})();
+</script>
 <a class="skip-link" href="#main">本文へスキップ</a>
 
 <!-- ヘッダー（PCでは上部に固定し、タブで各ページへ移動） -->
