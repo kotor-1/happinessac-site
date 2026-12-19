@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
-<link rel="stylesheet" href="assets/opening.css?v=20261220">
+<link rel="stylesheet" href="assets/opening.css?v=20261220b">
 <script>
 /* オープニングを出すかどうかを、画面が描かれる前に決める。
    出すのは、ブラウザを開いて最初にトップページを見た1回だけ。
@@ -86,7 +86,7 @@
     if (started) return;
     started = true;
     root.classList.add('intro-run');
-    setTimeout(function () { end(false); }, 2750);
+    setTimeout(function () { end(false); }, 3713);
   }
   el.addEventListener('click', function () { end(true); });
   document.addEventListener('keydown', function onKey(e) {
