@@ -947,11 +947,12 @@ html.vh-started .entrance{animation:none}
             <h2><svg class="ico" aria-hidden="true"><use href="#flag"/></svg>種目</h2>
             <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#jump"/></svg><b>① 跳ぶ</b><div>走り幅跳び<wbr><small>または</small><wbr>走り高跳び</div></div>
             <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#ball"/></svg><b>② 投げる</b><div>ジャベリックボール投げ<wbr><small>または</small><wbr>150gボール投げ</div></div>
-            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#shoe"/></svg><b>③ 走る</b><div>800m<small>または</small>100m</div></div>
+            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#shoe"/></svg><b>③ 走る</b><div>100m<small>または</small>800m</div></div>
             <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#baton"/></svg><b>リレー</b><div>チーム対抗リレー</div></div>
             <ul class="dots">
               <li>チーム対抗の部は、<wbr>①②③から<wbr>1種目ずつ<wbr>選びます。</li>
               <li>オープン参加の部は、<wbr>出たい<wbr>種目だけ<wbr>選びます。</li>
+              <li>走り幅跳び・<wbr>ジャベリックボール投げ・<wbr>150gボール投げの<wbr>試技の回数は、<wbr>参加人数で<wbr>決めます。</li>
             </ul>
           </section>
           <section>
@@ -1062,11 +1063,11 @@ const RELS=['会員本人','会員の兄弟姉妹','会員のお友達','兄弟�
 const EVENTS=[
   {key:'jump',label:'① 跳ぶ',time:'',opts:['走り幅跳び（10:00〜）','走り高跳び（11:20〜）']},
   {key:'throw',label:'② 投げる',time:'13:30〜',opts:['ジャベリックボール投げ','150gボール投げ']},
-  {key:'run',label:'③ 走る',time:'',opts:['800m（14:40〜）','100m（15:00〜）']}
+  {key:'run',label:'③ 走る',time:'',opts:['100m（15:00〜）','800m（14:40〜）']}
 ];
 // 画面に出す順は当日の順（跳ぶ→投げる→走る）。受付のシートは 投・走・跳 の順なので、送るときだけその順に並べる。
 const SEND=['throw','run','jump'];
-const DAY=EVENTS.flatMap(e=>e.opts.map(o=>o.replace(/（.*/,'')));
+const DAY=['走り幅跳び','走り高跳び','ジャベリックボール投げ','150gボール投げ','800m','100m'];   // 当日に行う順
 const dayIx=name=>{const i=DAY.indexOf(name);return i<0?99:i;};
 const byDay=(a,b)=>dayIx(a)-dayIx(b);
 const TEAM='チーム対抗', OPEN='オープン参加', LIMIT=10;
