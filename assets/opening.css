@@ -15,10 +15,10 @@ html.intro-wait{--hero-t0:4.87s}
 html.intro-on .intro,html.intro-skip .intro{
   display:block;position:fixed;inset:0;z-index:1000;overflow:hidden;
   color:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;
-  touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;
-  /* スクリプトが止まっても、8秒で必ず消える */
-  animation:intro-stop 0s 8s forwards
+  touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent
 }
+/* スクリプトが止まっても、始まってから8秒で必ず消える */
+html.intro-run .intro{animation:intro-stop 0s 8s forwards}
 html.intro-skip .intro{opacity:0;pointer-events:none;transition:opacity .28s ease}
 @keyframes intro-stop{to{visibility:hidden;pointer-events:none}}
 

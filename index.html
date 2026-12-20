@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
-<link rel="stylesheet" href="assets/opening.css?v=20261220c">
+<link rel="stylesheet" href="assets/opening.css?v=20261220d">
 <script>
 /* オープニングを出すかどうかを、画面が描かれる前に決める。
    出すのは、ブラウザを開いて最初にトップページを見た1回だけ。
@@ -31,9 +31,19 @@
     if (sessionStorage.getItem('hac.opening') === '1') return;
     sessionStorage.setItem('hac.opening', '1');
     root.classList.add('intro-on', 'intro-wait');
-    // 何かあっても、ページが見えないまま・動かせないままにはしない
-    setTimeout(function () { root.classList.add('intro-run'); }, 1500);
-    setTimeout(function () { root.classList.remove('intro-on'); }, 9000);
+    // 何かあっても、ページが見えないまま・動かせないままにはしない。
+    // タブが裏にある間は数えず、画面に出てから数え始める
+    var arm = function () {
+      setTimeout(function () { root.classList.add('intro-run'); }, 1500);
+      setTimeout(function () { root.classList.remove('intro-on'); }, 9000);
+    };
+    if (document.visibilityState === 'hidden') {
+      document.addEventListener('visibilitychange', function onShow() {
+        if (document.visibilityState === 'hidden') return;
+        document.removeEventListener('visibilitychange', onShow);
+        arm();
+      });
+    } else arm();
   } catch (e) {}
 })(document.documentElement);
 </script>
@@ -94,8 +104,20 @@
   });
   // ロゴの画像が届いてから始める（待つのは最大0.6秒）
   var logo = el.querySelector('.intro__logo');
-  if (logo.complete) start();
-  else { logo.addEventListener('load', start); logo.addEventListener('error', start); setTimeout(start, 600); }
+  function begin() {
+    if (logo.complete) start();
+    else { logo.addEventListener('load', start); logo.addEventListener('error', start); setTimeout(start, 600); }
+  }
+  // 別のタブの裏で開かれた時は、このタブが画面に出てから始める
+  // （裏で勝手に流れ終わって、見た時にはもう終わっている、を防ぐ）
+  if (document.visibilityState !== 'hidden') begin();
+  else {
+    document.addEventListener('visibilitychange', function onShow() {
+      if (document.visibilityState === 'hidden') return;
+      document.removeEventListener('visibilitychange', onShow);
+      begin();
+    });
+  }
 })();
 </script>
 <a class="skip-link" href="#main">本文へスキップ</a>
