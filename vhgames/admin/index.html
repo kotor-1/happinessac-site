@@ -154,6 +154,9 @@ const TRACK=['100m','800m'], TEAM='チーム対抗';
 const SIZE={'100m':8,'800m':12};          // 自動で組を作るときの、1組の人数の初期値（フィールドは1組にまとめる）
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 当日の順（走り幅跳び→走り高跳び→昼→投げる→800m→100m）。受付のシートは 投・走・跳 の順のまま。
+const DAY=['走り幅跳び','走り高跳び','ジャベリックボール投げ','150gボール投げ','800m','100m'];
+const byDay=(a,b)=>{const x=DAY.indexOf(a),y=DAY.indexOf(b);return (x<0?99:x)-(y<0?99:y);};
 let APW='', D=null, EVENTS=[], TAB='entries', EV1='', EV2='', SL=null, slDirty=false;
 
 /* ---------- 受付とのやりとり ---------- */
@@ -178,7 +181,7 @@ function logout(msg){
 async function load(first){
   const res=await api('aLoad',{});
   if(!res||!res.ok)return res;
-  D=res;EVENTS=res.events.flat();
+  D=res;EVENTS=res.events.flat().sort(byDay);
   D.entries.forEach(e=>{e.evs=new Set(e.ev.join('・').split('・').filter(Boolean));});
   D.byId=Object.fromEntries(D.entries.map(e=>[e.id,e]));
   if(!EV1)EV1=EVENTS[0];if(!EV2)EV2=EVENTS[0];
@@ -271,7 +274,7 @@ function viewEntries(){
     <p class="note"><a href="${CONFIG.SHEET}" target="_blank" rel="noopener">スプレッドシートをひらく</a>　受付：チーム対抗 ${D.info.teamOpen?'受付中':'終了'}（締切 ${esc(D.info.teamDeadline)}）／オープン ${D.info.openOpen?'受付中':'終了'}（締切 ${esc(D.info.openDeadline)}）</p>
     <div class="scroll"><table><thead><tr><th>名前</th><th>学年</th><th>部門</th><th>種目</th><th class="hide-s">会場</th><th class="hide-s">つながり</th><th class="hide-s">自由記入</th><th class="hide-s">受付</th></tr></thead><tbody>${
       [...D.entries].sort((x,y)=>(x.cancel-y.cancel)||byGrade(x,y)).map(e=>`<tr class="${e.cancel?'cancel':''}"><td>${who(e)}</td><td>${esc(e.grade)}<small>${esc(e.sex)}</small></td><td>${e.cancel?'<span class="tag gray">取り消し</span>':divTag(e)}</td>
-        <td>${e.ev.filter(Boolean).map(esc).join('<br>')}</td><td class="hide-s">${esc(e.venue)}</td><td class="hide-s">${esc(e.rel)}${e.member?`<small>${esc(e.member)}</small>`:''}</td><td class="hide-s">${esc(e.memo)}</td><td class="hide-s"><small>${esc(e.at)}</small></td></tr>`).join('')
+        <td>${[...e.evs].sort(byDay).map(esc).join('<br>')}</td><td class="hide-s">${esc(e.venue)}</td><td class="hide-s">${esc(e.rel)}${e.member?`<small>${esc(e.member)}</small>`:''}</td><td class="hide-s">${esc(e.memo)}</td><td class="hide-s"><small>${esc(e.at)}</small></td></tr>`).join('')
     }</tbody></table></div></div>`;
 }
 
@@ -457,7 +460,7 @@ const catOf=e=>(e.grade[0]==='小'?e.grade:'中学')+e.sex;
 function compute(){
   const T=readTable(),team=active().filter(e=>e.div===TEAM),problems=[];
   const rows=team.map(e=>{
-    const evs=e.ev.map(x=>x.split('・')[0]);   // チーム対抗は①②③で1種目ずつ
+    const evs=[2,0,1].map(i=>(e.ev[i]||'').split('・')[0]);   // チーム対抗は1種目ずつ。当日の順（跳ぶ・投げる・走る）に並べる
     return {e,cat:catOf(e),items:evs.map(ev=>{
       const r=recOf(e.id,ev),std=(T.cats[catOf(e)]||{})[ev],k=T.K[ev];
       const it={ev,st:r?r.st:'',mark:r&&!r.st?+r.mark:0,ln:null,pts:null};
@@ -512,7 +515,7 @@ function viewScore(){
         <p class="note">ハピネス賞の3人は飛ばして、次の人をくり上げています。3種目とも得点がついた人が対象です。</p></div>
     </div>
     <h3 style="margin-top:18px">全員の得点（合計の高い順）</h3>
-    <div class="scroll"><table><thead><tr><th class="n">順</th><th>名前</th><th>① 投げる</th><th>② 走る</th><th>③ 跳ぶ</th><th class="n">合計</th><th class="n">差</th><th class="n">差の順</th></tr></thead><tbody>${
+    <div class="scroll"><table><thead><tr><th class="n">順</th><th>名前</th><th>① 跳ぶ</th><th>② 投げる</th><th>③ 走る</th><th class="n">合計</th><th class="n">差</th><th class="n">差の順</th></tr></thead><tbody>${
       [...c.H,...c.rows.filter(r=>!c.H.includes(r))].map(r=>{const hi=c.H.indexOf(r),vi=c.V.indexOf(r);
         return `<tr><td class="n">${hi>=0?hr.get(r):''}</td><td>${person(r)}${r.absent?' <span class="tag gray">欠場</span>':''}</td>${r.items.map(i=>`<td>${cell(i)}</td>`).join('')}<td class="n pts">${hi>=0?r.total:''}</td><td class="n">${r.gap===null?'<span class="dim">—</span>':r.gap}</td><td class="n">${vi>=0?vr.get(r):''}</td></tr>`;}).join('')
     }</tbody></table></div>

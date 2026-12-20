@@ -909,7 +909,7 @@ html.vh-started .entrance{animation:none}
         </div>
           <dl class="facts">
             <div><dt>集合<small>チーム対抗の部</small></dt><dd>8:30</dd></div>
-            <div><dt>競技開始</dt><dd>9:30</dd></div>
+            <div><dt>競技開始</dt><dd>10:00</dd></div>
             <div><dt>解散</dt><dd>16:30</dd></div>
             <div><dt>参加費<small>当日現金</small></dt><dd><small>1名</small> 1,000<small>円</small></dd></div>
           </dl>
@@ -945,9 +945,9 @@ html.vh-started .entrance{animation:none}
         <div class="races">
           <section>
             <h2><svg class="ico" aria-hidden="true"><use href="#flag"/></svg>種目</h2>
-            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#ball"/></svg><b>① 投げる</b><div>ジャベリックボール投げ<wbr><small>または</small><wbr>150gボール投げ</div></div>
-            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#shoe"/></svg><b>② 走る</b><div>100m<small>または</small>800m</div></div>
-            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#jump"/></svg><b>③ 跳ぶ</b><div>走り幅跳び<wbr><small>または</small><wbr>走り高跳び</div></div>
+            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#jump"/></svg><b>① 跳ぶ</b><div>走り幅跳び<wbr><small>または</small><wbr>走り高跳び</div></div>
+            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#ball"/></svg><b>② 投げる</b><div>ジャベリックボール投げ<wbr><small>または</small><wbr>150gボール投げ</div></div>
+            <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#shoe"/></svg><b>③ 走る</b><div>800m<small>または</small>100m</div></div>
             <div class="evrow"><svg class="ico" aria-hidden="true"><use href="#baton"/></svg><b>リレー</b><div>チーム対抗リレー</div></div>
             <ul class="dots">
               <li>チーム対抗の部は、<wbr>①②③から<wbr>1種目ずつ<wbr>選びます。</li>
@@ -958,10 +958,12 @@ html.vh-started .entrance{animation:none}
             <h2><svg class="ico" aria-hidden="true"><use href="#watch"/></svg>タイムテーブル</h2>
             <ul class="tt">
               <li><time>8:30</time><div>集合<small>チーム対抗の部</small></div></li>
-              <li><time>9:30</time><div><i>1</i><span class="event-name">ジャベリックボール投げ</span>／<wbr>150gボール投げ</div></li>
-              <li><time>11:00</time><div><i>2</i>100m／800m</div></li>
-              <li><time>13:30</time><div><i>3</i>走り幅跳び</div></li>
-              <li><time>14:30</time><div><i>3</i>走り高跳び</div></li>
+              <li><time>10:00</time><div><i>1</i>走り幅跳び</div></li>
+              <li><time>11:00</time><div><i>1</i>走り高跳び</div></li>
+              <li><time>12:00</time><div>昼休憩</div></li>
+              <li><time>13:00</time><div><i>2</i><span class="event-name">ジャベリックボール投げ</span>／<wbr>150gボール投げ</div></li>
+              <li><time>14:15</time><div><i>3</i>800m</div></li>
+              <li><time>14:45</time><div><i>3</i>100m</div></li>
               <li><time>15:45</time><div>チーム対抗リレー</div></li>
               <li><time>16:15</time><div>結果発表・写真撮影</div></li>
               <li><time>16:30</time><div>解散</div></li>
@@ -1058,10 +1060,15 @@ const PW_KEY='kirokukai2027.pw';
 const GRADES=['小1','小2','小3','小4','小5','小6','中1','中2','中3','高校生以上'];
 const RELS=['会員本人','会員の兄弟姉妹','会員のお友達','兄弟姉妹のお友達'];
 const EVENTS=[
-  {key:'throw',label:'① 投げる',time:'9:30〜',opts:['ジャベリックボール投げ','150gボール投げ']},
-  {key:'run',label:'② 走る',time:'11:00〜',opts:['100m','800m']},
-  {key:'jump',label:'③ 跳ぶ',time:'',opts:['走り幅跳び（13:30〜）','走り高跳び（14:30〜）']}
+  {key:'jump',label:'① 跳ぶ',time:'',opts:['走り幅跳び（10:00〜）','走り高跳び（11:00〜）']},
+  {key:'throw',label:'② 投げる',time:'13:00〜',opts:['ジャベリックボール投げ','150gボール投げ']},
+  {key:'run',label:'③ 走る',time:'',opts:['800m（14:15〜）','100m（14:45〜）']}
 ];
+// 画面に出す順は当日の順（跳ぶ→投げる→走る）。受付のシートは 投・走・跳 の順なので、送るときだけその順に並べる。
+const SEND=['throw','run','jump'];
+const DAY=EVENTS.flatMap(e=>e.opts.map(o=>o.replace(/（.*/,'')));
+const dayIx=name=>{const i=DAY.indexOf(name);return i<0?99:i;};
+const byDay=(a,b)=>dayIx(a)-dayIx(b);
 const TEAM='チーム対抗', OPEN='オープン参加', LIMIT=10;
 const $=id=>document.getElementById(id);
 const cards=()=>[...$('people').querySelectorAll('.card[data-id]')];
@@ -1236,7 +1243,7 @@ function addPerson(scroll=false){
 function readPerson(c){
   const n='p'+c.dataset.id, v=k=>c.querySelector(`[data-k="${k}"]`).value.trim();
   const div=divOf(c), pick=k=>c.querySelector(`input[name="${n}${k}"]:checked`)?.value||'';
-  const events=div===TEAM?EVENTS.map(e=>pick(e.key)):[...c.querySelectorAll(`input[name="${n}open"]:checked`)].map(x=>x.value);
+  const events=div===TEAM?SEND.map(k=>pick(k)):[...c.querySelectorAll(`input[name="${n}open"]:checked`)].map(x=>x.value);
   return {name:v('name'),kana:toHira(v('kana')),grade:v('grade'),sex:v('sex'),rel:v('rel'),div,events};
 }
 function syncBoxes(){
@@ -1303,7 +1310,7 @@ function validate(){
     if(!p.div)bad(c.querySelector('[role="radiogroup"]'),'参加部門を選んでください');
     else if(p.div===TEAM){
       c.querySelectorAll('.ev-team .grp').forEach((group,j)=>{
-        if(!p.events[j])bad(group,'①②③から1つずつ選んでください');
+        if(!p.events[SEND.indexOf(EVENTS[j].key)])bad(group,'①②③から1つずつ選んでください');
       });
     }else if(!p.events.length)bad(c.querySelector('.ev-open'),'出たい種目を1つ以上選んでください');
   });
@@ -1355,7 +1362,7 @@ $('vForm').addEventListener('submit',async e=>{
     $('doneLead').innerHTML=`${data.people.length}人のエントリーを<wbr>受け付けました。`;
     $('doneList').innerHTML=data.people.map(p=>`<div>
       <b>${esc(p.name)}</b><span>${esc(p.grade)}・${esc(p.sex)}　<span class="tag ${p.div===TEAM?'team':''}">${esc(p.div)}</span></span>
-      <p>${p.events.map(esc).join('／<wbr>')}</p></div>`).join('');
+      <p>${[...p.events].sort(byDay).map(esc).join('／<wbr>')}</p></div>`).join('');
     ENTRIES=null;requestNo++;loading=false;$('reload').disabled=false;
     showEntry('done');
     if(!$('p-list').hidden)loadList();
@@ -1460,7 +1467,7 @@ async function loadBoard(quiet=false){
   }finally{boardLoading=false;}
 }
 function drawBoard(){
-  const box=$('boardBox'),evs=BOARD?.events||[];
+  const box=$('boardBox'),evs=[...(BOARD?.events||[])].sort((a,b)=>byDay(a.name,b.name));
   if(!evs.length){box.innerHTML='<p class="empty">まだ公開されていません。</p>';return;}
   if(!evs.some(e=>e.name===boardEv))boardEv=evs[0].name;
   const ev=evs.find(e=>e.name===boardEv),track=ev.name==='100m'||ev.name==='800m';
