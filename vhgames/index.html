@@ -198,6 +198,18 @@ h3{font-size:19px;letter-spacing:-.02em}
 .evrow b{font-size:16px;letter-spacing:.02em}
 .evrow div{font-size:15px;color:var(--copy)}
 .evrow small{font-size:13px;color:var(--muted);margin:0 .4em}
+/* 種目のようす（短い動画。音なし、タップで再生） */
+.clips{margin-top:26px}
+.clips h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:16px;font-weight:800;letter-spacing:.02em}
+.clips h3 small{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.clipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:12px}
+.clip{margin:0;min-width:0}
+.clip-btn{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0c0e}
+.clip-btn video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.clip-play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(18,19,22,.74);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;transition:opacity .2s}
+.clip-play::before{content:"";position:absolute;left:19px;top:14px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #fff}
+.clip.on .clip-play{opacity:0}
+.clip figcaption{margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--copy)}
 .tt{list-style:none;padding:0;font-size:15px}
 .tt li{display:grid;grid-template-columns:69px 1fr;align-items:center;gap:32px;position:relative;min-height:56px}
 .tt li::before,.tt li::after{content:"";position:absolute;left:85px;transform:translateX(-50%)}
@@ -954,6 +966,39 @@ html.vh-started .entrance{animation:none}
               <li>オープン参加の部は、<wbr>出たい<wbr>種目だけ<wbr>選びます。</li>
               <li>走り幅跳び・<wbr>ジャベリックボール投げ・<wbr>150gボール投げの<wbr>試技の回数は、<wbr>参加人数で<wbr>決めます。</li>
             </ul>
+            <div class="clips">
+              <h3>種目のようす<small>タップで再生（音は出ません）</small></h3>
+              <div class="clipgrid">
+                <figure class="clip">
+                  <button type="button" class="clip-btn" aria-label="走り幅跳びの動画を再生">
+                    <video src="media/long-jump.mp4" poster="media/long-jump.jpg" preload="none" muted playsinline loop tabindex="-1"></video>
+                    <span class="clip-play" aria-hidden="true"></span>
+                  </button>
+                  <figcaption>走り幅跳び</figcaption>
+                </figure>
+                <figure class="clip">
+                  <button type="button" class="clip-btn" aria-label="走り高跳びの動画を再生">
+                    <video src="media/high-jump.mp4" poster="media/high-jump.jpg" preload="none" muted playsinline loop tabindex="-1"></video>
+                    <span class="clip-play" aria-hidden="true"></span>
+                  </button>
+                  <figcaption>走り高跳び</figcaption>
+                </figure>
+                <figure class="clip">
+                  <button type="button" class="clip-btn" aria-label="ジャベリックボール投げの動画を再生">
+                    <video src="media/javelic.mp4" poster="media/javelic.jpg" preload="none" muted playsinline loop tabindex="-1"></video>
+                    <span class="clip-play" aria-hidden="true"></span>
+                  </button>
+                  <figcaption>ジャベリックボール投げ</figcaption>
+                </figure>
+                <figure class="clip">
+                  <button type="button" class="clip-btn" aria-label="走るの動画を再生">
+                    <video src="media/run.mp4" poster="media/run.jpg" preload="none" muted playsinline loop tabindex="-1"></video>
+                    <span class="clip-play" aria-hidden="true"></span>
+                  </button>
+                  <figcaption>走る</figcaption>
+                </figure>
+              </div>
+            </div>
           </section>
           <section>
             <h2><svg class="ico" aria-hidden="true"><use href="#watch"/></svg>タイムテーブル</h2>
@@ -1482,6 +1527,22 @@ function drawBoard(){
   box.querySelectorAll('.evtabs button').forEach(b=>b.onclick=()=>{boardEv=b.dataset.ev;drawBoard();});
 }
 $('boardSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setListView(b.dataset.view));
+
+/* 種目のようす：タップで再生・もう一度タップで止める（ほかの動画は止める） */
+document.querySelectorAll('.clip-btn').forEach(btn=>{
+  const fig=btn.closest('.clip'),v=btn.querySelector('video');
+  btn.addEventListener('click',()=>{
+    if(v.paused){
+      document.querySelectorAll('.clip.on video').forEach(o=>{if(o!==v){o.pause();o.closest('.clip').classList.remove('on');}});
+      v.muted=true;const p=v.play();fig.classList.add('on');
+      if(p&&p.catch)p.catch(()=>fig.classList.remove('on'));
+      btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace('再生','止める'));
+    }else{
+      v.pause();fig.classList.remove('on');
+      btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace('止める','再生'));
+    }
+  });
+});
 
 /* はじまり */
 countdown();addPerson();PW=store.get();
