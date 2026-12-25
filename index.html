@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
 <link rel="stylesheet" href="assets/opening.css?v=20261220d">
+<link rel="stylesheet" href="assets/pv.css?v=20261226">
 <script>
 /* オープニングを出すかどうかを、画面が描かれる前に決める。
    出すのは、ブラウザを開いて最初にトップページを見た1回だけ。
@@ -168,8 +169,12 @@
           <a class="btn btn--ghost" href="classes.html">クラス・会費を見る</a>
         </div>
       </div>
-      <figure class="hero__media">
+      <figure class="hero__media" data-pv>
         <img src="images/taiken-group.jpg" width="1160" height="600" alt="練習後に集まったHappinessACの子どもたちとコーチ" fetchpriority="high">
+        <!-- PV：写真の枠の中で流れる短い映像（音なし）と、本編を開くボタン -->
+        <video class="hero__loop" data-src="videos/happinessac-pv-loop.mp4?v=2026122604" width="1280" height="662" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <button class="pv-hold" type="button" aria-pressed="false" aria-label="映像を止める" hidden><span><svg class="is-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg><svg class="is-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <a class="pv-open" href="videos/happinessac-pv.mp4?v=2026122604" aria-haspopup="dialog"><span class="pv-open__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg></span><span class="pv-open__text"><b>PVを見る</b><small>59秒・音が出ます</small></span></a>
       </figure>
       <div class="hero__lanes" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
     </div>
@@ -446,6 +451,21 @@
   </section>
 </main>
 
+<!-- PV：「PVを見る」を押すと開く本編（音つき） -->
+<dialog class="pv" id="pv" aria-labelledby="pv-title">
+  <div class="pv__box">
+    <div class="pv__bar">
+      <p class="pv__title" id="pv-title">HappinessAC PV</p>
+      <button class="pv__close" type="button" data-pv-close>閉じる<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <video class="pv__film" src="videos/happinessac-pv.mp4?v=2026122604" data-poster="images/pv-poster.jpg?v=2026122604" width="1280" height="720" controls controlslist="nodownload" playsinline preload="none"></video>
+    <div class="pv__next">
+      <a class="btn btn--primary" href="contact.html">体験・問い合わせ<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--on-night" href="classes.html">クラス・会費を見る</a>
+    </div>
+  </div>
+</dialog>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -495,6 +515,7 @@
 </nav>
 
 <script src="assets/site.js?v=20261212r3" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/pv.js?v=20261226" defer></script>
 <script async src="https://www.instagram.com/embed.js"></script>
 <script async defer src="https://apis.google.com/js/platform.js"></script>
 </body>
