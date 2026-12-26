@@ -303,6 +303,7 @@ strong,b{font-weight:700}
   .notice{padding:8px 0;min-height:68px;gap:clamp(12px,1.45vw,20px)}
   .notice:first-child{padding-right:clamp(18px,3vw,42px)}
   .notice+.notice{padding-left:clamp(18px,3vw,42px);border-top:none;border-left:1px solid var(--line)}
+  .notice:only-child{grid-column:1/-1;padding-right:0}
   .notice__arrow{width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
   .notice:hover .notice__arrow{background:var(--ink);color:white}
 }
