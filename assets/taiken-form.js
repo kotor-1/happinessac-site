@@ -45,8 +45,8 @@
     var box = $('#tk-daybox'), note = $('#tk-daynote'), place = val('place'), g = val('grade'), had = $$('[name="day"]:checked').map(function (e) { return e.value; }), consult = !!$('[name="consult"]:checked');
     box.textContent = ''; note.hidden = true;
     var wait = $('#tk-days .tk-hint'); wait.hidden = !(place && g);
-    if (!place || !g) { note.textContent = (g ? '会場' : place ? '学年' : '学年と会場') + 'を選ぶと、日にちが出ます。'; note.hidden = false; return; }
     if (place === '平塚') { wait.hidden = true; note.textContent = '平塚クラスは2027年の春に始まる予定です。3月に体験会を2回行います。日にちが決まったら、メールでお知らせします。'; note.hidden = false; return; }
+    if (!place || !g) { note.textContent = (g ? '会場' : place ? '学年' : '学年と会場') + 'を選ぶと、日にちが出ます。'; note.hidden = false; return; }
     var a = list();
     if (!a.length) { wait.hidden = true; note.textContent = place === '大和' && g === '未就学' ? '小学校に入る前のお子さまのクラスは、秦野の土曜にあります。大和をご希望の方は、このまま送ってください。ご相談のうえ決めます。' : place === '大和' && g === '高校生以上' ? '高校生以上の方のクラスは、秦野にあります。大和をご希望の方は、このまま送ってください。ご相談のうえ決めます。' : '日にちは、メールでご相談して決めます。このまま送ってください。'; note.hidden = false; return; }
     a.forEach(function (d) {
