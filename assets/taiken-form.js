@@ -131,6 +131,7 @@
     var ok = {}; c.forEach(function (x) { ok[x[0]] = x[1]; });
     ['tk-grade', 'tk-place', 'tk-days'].forEach(function (id) { $('#' + id).classList.toggle('is-done', !!ok[id]); });
     $('#tk-contact').classList.toggle('is-done', !!(ok['tk-guardian'] && ok['tk-mail'] && (kind() === '質問' || ok['tk-name'])));
+    $('#tk-memobox').classList.toggle('is-done', kind() === '質問' && !!ok['tk-memo']);
   }
   function mode() {
     var q = kind() === '質問';
