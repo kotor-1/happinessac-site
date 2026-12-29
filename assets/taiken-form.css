@@ -56,9 +56,15 @@
 .tk-days .tk-opts{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
 .tk-days .tk-opt>span{justify-items:center;gap:1px;min-height:66px;padding:7px 4px;text-align:center}
 .tk-days .tk-opt b{font:800 21px/1.25 var(--font-num);letter-spacing:0}
-.tk-days .tk-opt i{margin-left:5px;font:700 14px/1 var(--font-sans)}
+.tk-days .tk-opt i,.tk-tdate i{margin-left:5px;font:700 14px/1 var(--font-sans)}
 .tk-days .tk-opt small{font:600 13px/1.4 var(--font-num);letter-spacing:0;white-space:nowrap}
 .tk-days .tk-wide{grid-column:1/-1}.tk-days .tk-wide>span{min-height:52px;font-weight:700}
+/* 日にちの決まった体験会（平塚）。1行が1日、横にクラスが並ぶ */
+.tk-days .tk-opts.is-trial{grid-template-columns:minmax(0,1fr)}
+.tk-tday{display:grid;grid-template-columns:clamp(74px,20vw,104px) minmax(0,1fr);align-items:stretch;gap:8px}
+.tk-tdate{display:grid;grid-auto-flow:column;align-content:center;align-items:baseline;justify-content:center;border-block:1px solid var(--ink);font:800 21px/1.25 var(--font-num)}
+.tk-tcls{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.tk-days .tk-tcls .tk-opt b{font:700 clamp(15px,4.2vw,17px)/1.5 var(--font-sans)}
 .tk-note{margin-top:12px;padding:12px 14px;background:var(--paper-2);font-size:14.5px;line-height:1.75}
 
 .tk-field{margin-top:18px}
@@ -93,6 +99,7 @@
 .tk-done dl{display:grid;grid-template-columns:6em minmax(0,1fr);margin-top:18px;border-top:1px solid var(--line)}
 .tk-done dt,.tk-done dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7}
 .tk-done dt{color:var(--muted);font-weight:700}
+.tk-done dd{white-space:pre-line}
 .tk-other{margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
 .tk-other .btn{margin-top:12px}
 .tk-other p{font-size:15px;line-height:1.8}
