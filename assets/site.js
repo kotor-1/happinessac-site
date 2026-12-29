@@ -1,9 +1,20 @@
 /* HappinessAC 共通スクリプト
    - ページ内タブ（クラス・会費のエリア、実績の年度）
    - スクロールで要素をふわっと表示
-   - PCで上部ヘッダーにスクロール時の影をつける */
+   - PCで上部ヘッダーにスクロール時の影をつける
+   - 最初に来た場所を覚える（体験フォームで使う） */
 (function () {
   'use strict';
+
+  /* ---------- どこから来たか ---------- */
+  // 体験フォームの「来た場所」に使う（例 www.google.com）。名前などは入らない。タブを閉じると消える
+  try {
+    if (!sessionStorage.getItem('ha.from')) {
+      var qs = new URLSearchParams(location.search), src = qs.get('utm_source'), med = qs.get('utm_medium');
+      var host = document.referrer ? new URL(document.referrer).hostname : '';
+      sessionStorage.setItem('ha.from', (src ? src + (med ? ' / ' + med : '') : host && host !== location.hostname ? host : '直接').slice(0, 80));
+    }
+  } catch (e) {}
 
   /* ---------- ページ内タブ ---------- */
   // URLの #hadano などで、最初に開くタブを指定できます

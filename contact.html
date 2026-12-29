@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
+<link rel="stylesheet" href="assets/taiken-form.css?v=20261229f3">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Google tag (gtag.js) -->
@@ -66,30 +67,112 @@
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="container">
-      <a class="notice notice--soon" href="classes.html#hiratsuka" style="margin-bottom:16px;padding-right:0">
-        <span class="notice__tag">体験会</span>
-        <span class="notice__body">
-          <span class="notice__title">平塚クラス 体験会</span>
-          <span class="notice__meta"><span>2027年3月に2回開催予定</span><span>詳細を見る</span></span>
-        </span>
-        <span class="notice__arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+  <!-- 体験・問い合わせフォーム。見た目は assets/taiken-form.css、動きは assets/taiken-form.js。
+       申し込みは、Googleスプレッドシート「HappinessAC ホームページの数字と体験申し込み」に入る -->
+  <section class="section section--tight tk" id="form" aria-label="体験・問い合わせフォーム">
+    <div class="container tk__grid">
+      <aside class="tk-facts" aria-labelledby="tk-facts-title">
+        <h2 id="tk-facts-title">体験について</h2>
+        <dl>
+          <dt>費用</dt><dd class="tk-cost">2回まで無料</dd>
+          <dt>持ち物</dt><dd>動きやすい服、運動ぐつ、水筒</dd>
+          <dt>見学</dt><dd>保護者の方の見学は自由です</dd>
+        </dl>
+      </aside>
 
-      <div class="contact-grid">
-        <a class="contact-card contact-card--form" href="https://form.run/@happiness-ac--1611570580" target="_blank" rel="noopener">
-          <span class="contact-card__en">Web form</span>
-          <span class="contact-card__title">体験・問い合わせフォーム</span>
-          <span class="contact-card__sub">入力は1〜2分。体験のお申し込みやご質問はこちらから。</span>
-          <span class="contact-card__go">フォームを開く<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="contact-card contact-card--line" href="https://lin.ee/0xMJ03O" target="_blank" rel="noopener">
-          <span class="contact-card__en">LINE</span>
-          <span class="contact-card__title">LINEで相談</span>
-          <span class="contact-card__sub">気軽に質問OK。</span>
-          <span class="contact-card__go">LINEを開く<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
+      <div class="tk__main">
+        <form id="taiken-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbxtp1gFVZxlzeNcbvrLtdPYgr0DSsSZI76-ogQ6wX5BolUP2Bnq6LT-rP8WBQXJZhYS/exec" data-start="2027-01-05" data-off="2027-01-09 全部,2027-01-10 全部,2027-01-11 全部,2027-01-16 大和">
+          <div class="tk-lane" aria-hidden="true"><div class="tk-lane__track"></div><p class="tk-lane__text">あと7つ</p></div>
+
+          <fieldset class="tk-kind"><legend class="visually-hidden">ご用件</legend>
+            <label class="tk-opt"><input type="radio" name="kind" value="体験" checked><span>体験したい</span></label>
+            <label class="tk-opt"><input type="radio" name="kind" value="質問"><span>質問したい</span></label>
+          </fieldset>
+
+          <fieldset class="tk-step tk-grade" id="tk-grade" data-only="体験"><legend><span class="tk-no"><span>1</span></span>お子さまの学年</legend>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="radio" name="grade" value="小1"><span>小1</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小2"><span>小2</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小3"><span>小3</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小4"><span>小4</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小5"><span>小5</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小6"><span>小6</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中1"><span>中1</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中2"><span>中2</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中3"><span>中3</span></label>
+              <label class="tk-opt w3"><input type="radio" name="grade" value="未就学"><span>未就学</span></label>
+              <label class="tk-opt w3"><input type="radio" name="grade" value="高校生以上"><span>高校生以上</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tk-step tk-place" id="tk-place" data-only="体験"><legend><span class="tk-no"><span>2</span></span>会場</legend>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="radio" name="place" value="秦野"><span><b>秦野</b><small>秦野カルチャーパーク陸上競技場<br>火・水・木・土</small></span></label>
+              <label class="tk-opt"><input type="radio" name="place" value="大和"><span><b>大和</b><small>大和スポーツセンター陸上競技場<br>土・日</small></span></label>
+              <label class="tk-opt"><input type="radio" name="place" value="平塚"><span><b>平塚</b><small>3月に体験会を2回開きます<br>日にちが決まったらお知らせ</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tk-step tk-days" id="tk-days" data-only="体験"><legend><span class="tk-no"><span>3</span></span>行きたい日</legend>
+            <p class="tk-hint" hidden>3つまで選べます。練習が休みの日と重なったときは、別の日をご案内します。</p>
+            <div class="tk-opts" id="tk-daybox"></div>
+            <p class="tk-note" id="tk-daynote">学年と会場を選ぶと、日にちが出ます。</p>
+          </fieldset>
+
+          <div class="tk-step" id="tk-contact">
+            <h2 class="tk-q"><span class="tk-no"><span>4</span></span>お名前と連絡先</h2>
+            <div class="tk-field" data-only="体験"><label for="tk-name">お子さまのお名前（ひらがな）</label><input id="tk-name" type="text" maxlength="40" autocomplete="off"></div>
+            <div id="tk-kids" data-only="体験"></div>
+            <button class="tk-add" id="tk-add" type="button" data-only="体験">きょうだいやお友だちも一緒に申し込む</button>
+            <div class="tk-field"><label for="tk-guardian">保護者のお名前</label><input id="tk-guardian" type="text" maxlength="40" autocomplete="name"></div>
+            <div class="tk-field"><label for="tk-mail">メールアドレス</label><input id="tk-mail" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+            <div class="tk-field"><label for="tk-tel">電話番号<small>なくてもかまいません</small></label><input id="tk-tel" type="tel" inputmode="tel" maxlength="16" autocomplete="tel"></div>
+          </div>
+
+          <fieldset class="tk-step tk-know" id="tk-know"><legend>どこで知りましたか</legend>
+            <p class="tk-hint">答えなくてもかまいません。</p>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="radio" name="know" value="検索"><span>検索</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="Instagram"><span>Instagram</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="YouTube"><span>YouTube</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="知り合い"><span>知り合い</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="こくちーず"><span>こくちーず</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="チラシ・記事"><span>チラシ・記事</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="そのほか"><span>そのほか</span></label>
+            </div>
+          </fieldset>
+
+          <div class="tk-step" id="tk-memobox">
+            <h2 class="tk-q"><span class="tk-no" id="tk-memono" hidden><span>1</span></span><span id="tk-memolabel">質問・伝えておきたいこと</span></h2>
+            <p class="tk-hint" id="tk-memohint">書かなくてもかまいません。</p>
+            <span id="tk-memosmall" hidden></span>
+            <div class="tk-field"><textarea id="tk-memo" maxlength="1000" aria-labelledby="tk-memolabel"></textarea></div>
+          </div>
+
+          <div class="tk-step" id="tk-agreebox" data-only="体験">
+            <h2 class="tk-q">保険について</h2>
+            <p class="tk-text">体験に参加されるお子さまは、クラブで加入している保険の対象外です。ケガの応急処置は行いますが、その後の通院・治療の費用はご家庭でのご負担となります。</p>
+            <label class="tk-agree"><input type="checkbox" id="tk-agree"><span>確認しました</span></label>
+          </div>
+
+          <div class="tk-hp" aria-hidden="true"><label>ここには何も入れないでください<input type="text" name="homepage" tabindex="-1" autocomplete="off"></label></div>
+          <p class="tk-err" id="tk-fail" role="alert" hidden></p>
+          <button class="btn btn--primary tk-send" type="submit"><b>体験を申し込む</b></button>
+          <p class="tk-small">いただいた情報は、体験のご案内とお返事にだけ使います。</p>
+          <noscript><p class="tk-note">このフォームが動かないときは、下の「LINEで相談する」からご連絡ください。</p></noscript>
+        </form>
+
+        <div class="tk-done" id="tk-done" hidden>
+          <h2 tabindex="-1">体験の申し込みを受け付けました</h2>
+          <p class="tk-text" id="tk-next"></p>
+          <dl></dl>
+          <p class="tk-text" id="tk-mailnote"></p>
+        </div>
+
+        <div class="tk-other">
+          <p>LINEでも受け付けています。</p>
+          <a class="btn btn--line" href="https://lin.ee/0xMJ03O" target="_blank" rel="noopener">LINEで相談する</a>
+        </div>
       </div>
     </div>
   </section>
@@ -103,18 +186,18 @@
       <ol class="steps-row">
         <li class="step-card" data-reveal>
           <p class="step-card__no">01</p>
-          <h3 class="step-card__title">WEB／LINEで申込</h3>
-          <p class="step-card__text">フォームまたはLINEからお申し込みください。</p>
+          <h3 class="step-card__title">このページで申し込む</h3>
+          <p class="step-card__text">入力は1分ほどです。確認のメールがすぐに届きます。</p>
         </li>
         <li class="step-card" data-reveal>
           <p class="step-card__no">02</p>
-          <h3 class="step-card__title">詳細案内を受信</h3>
-          <p class="step-card__text">体験の詳しいご案内をお送りします。</p>
+          <h3 class="step-card__title">日にちの連絡が届く</h3>
+          <p class="step-card__text">体験の日を決めて、メールでお知らせします。</p>
         </li>
         <li class="step-card" data-reveal>
           <p class="step-card__no">03</p>
-          <h3 class="step-card__title">体験スタート</h3>
-          <p class="step-card__text">当日は競技場へお越しください。</p>
+          <h3 class="step-card__title">競技場で体験</h3>
+          <p class="step-card__text">動きやすい服と運動ぐつ、水筒でお越しください。</p>
         </li>
       </ol>
     </div>
@@ -147,7 +230,7 @@
         <a class="brand" href="index.html"><img class="brand__logo" src="images/happiness-logo.png" alt="HappinessAC" width="822" height="305"></a>
         <p class="footer-brand__text">神奈川県（秦野・大和）ジュニア陸上クラブ</p>
         <div class="footer-actions">
-          <a class="btn btn--primary btn--sm" href="https://form.run/@happiness-ac--1611570580" target="_blank" rel="noopener">体験・問い合わせフォーム</a>
+          <a class="btn btn--primary btn--sm" href="#form">体験・問い合わせフォーム</a>
           <a class="btn btn--line btn--sm" href="https://lin.ee/0xMJ03O" target="_blank" rel="noopener">LINEで相談</a>
         </div>
       </div>
@@ -188,6 +271,7 @@
   </ul>
 </nav>
 
-<script src="assets/site.js?v=20261212r3" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/site.js?v=20261229f3" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="assets/taiken-form.js?v=20261229f3" defer></script>
 </body>
 </html>
