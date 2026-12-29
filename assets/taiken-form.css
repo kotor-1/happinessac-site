@@ -16,7 +16,7 @@
 /* 進み具合（トラックの線の上を進む） */
 .tk-lane{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;margin:0 calc(var(--gutter) * -1);padding:12px var(--gutter);background:#fff;border-bottom:1px solid var(--line)}
 @media (min-width:960px){.tk-lane{top:var(--header-h)}}
-@media (min-width:1000px){.tk-lane{margin:0;padding-inline:0}}
+@media (min-width:1000px){.tk-lane{margin:0;padding-inline:0;box-shadow:-8px 0 0 #fff,8px 0 0 #fff}}
 .tk-lane__track{position:relative;flex:1;height:14px;border-block:1px solid var(--line)}
 .tk-lane__track::before{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,0));background:repeating-linear-gradient(115deg,var(--rose) 0 9px,var(--rose-deep) 9px 11px);transition:transform .5s var(--ease)}
 .tk-lane__track::after{content:"";position:absolute;top:-5px;bottom:-5px;right:0;width:8px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/8px 8px}
