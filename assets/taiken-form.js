@@ -8,14 +8,20 @@
   var ENDPOINT = form.getAttribute('data-endpoint') || '', DEMO = form.hasAttribute('data-demo');
   var YOUBI = '日月火水木金土', T0 = Date.now(), started = false, sending = false;
   var ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'i' + T0 + Math.random().toString(36).slice(2);
-  // 曜日と時間。「クラス・会費」のページと同じ（0=日 … 6=土）。4月に時間割が変わるときは、受付プログラムの WEEK と一緒に直す
-  var TIMES = {
-    '秦野': {
-      young: { 6: ['16:30', '17:45'] },
-      child: { 2: ['17:30', '19:00'], 3: ['17:30', '19:00'], 4: ['17:00', '18:30'], 6: ['17:00', '18:30'] },
-      teen: { 2: ['17:30', '19:45'], 3: ['17:30', '19:45'], 4: ['17:00', '20:00'], 6: ['17:00', '20:00'] }
-    },
-    '大和': { child: { 6: ['17:00', '18:00'], 0: ['17:30', '19:00'] }, teen: { 6: ['17:00', '19:00'], 0: ['17:30', '19:30'] } }
+  // 曜日と時間。「クラス・会費」のページと同じ（0=日 … 6=土）。4月に時間割が変わるときは、受付プログラムの CLASSES と一緒に直す
+  // n は名前、s は説明、g は選べる学年、t は曜日ごとの時間。選べるクラスが2つ以上ある学年は、先にクラスを選ぶ
+  var CLASSES = {
+    '秦野': [
+      { n: '通常クラス', s: '走る・跳ぶ・投げる', g: /^小/, t: { 2: ['17:30', '19:00'], 3: ['17:30', '19:00'], 4: ['17:00', '18:30'], 6: ['17:00', '18:30'] } },
+      { n: 'アスリートクラス', s: '競技志向・長めの練習', g: /^小/, t: { 2: ['17:30', '19:45'], 3: ['17:30', '19:45'], 4: ['17:00', '20:00'], 6: ['17:00', '20:00'] } },
+      { n: '総合クラス', s: '小学4年生まで・土曜だけ', g: /^(未就学|小[1-4])$/, t: { 6: ['16:30', '17:45'] } },
+      { n: '中高生クラス', s: '', g: /^[中高]/, t: { 2: ['17:30', '19:45'], 3: ['17:30', '19:45'], 4: ['17:00', '20:00'], 6: ['17:00', '20:00'] } }
+    ],
+    '大和': [
+      { n: '小学生クラス', s: '走る・跳ぶ・投げる', g: /^小/, t: { 6: ['17:00', '18:00'], 0: ['17:30', '19:00'] } },
+      { n: 'アスリートクラス', s: '競技志向・長めの練習', g: /^小/, t: { 6: ['17:00', '19:00'], 0: ['17:30', '19:30'] } },
+      { n: '中学生クラス', s: '', g: /^中/, t: { 6: ['17:00', '19:00'], 0: ['17:30', '19:30'] } }
+    ]
   };
   var rule = { start: form.getAttribute('data-start') || '', span: 28, end: '2027-03-31', off: rows('data-off'), trial: rows('data-trial') };
 
@@ -37,9 +43,16 @@
     return rule.trial.filter(function (x) { return x[1] === place && x[0] > t && !closed(x[0], place) && (all || (g === 'child' || (g === 'teen' && x[2] !== 'ベーシック'))); });
   }
   function md(iso) { var x = new Date(iso + 'T00:00:00Z'); return { md: (x.getUTCMonth() + 1) + '/' + x.getUTCDate(), long: (x.getUTCMonth() + 1) + '月' + x.getUTCDate() + '日', y: YOUBI[x.getUTCDay()] }; }
+  function classes() { var g = val('grade'); return (CLASSES[val('place')] || []).filter(function (c) { return c.g.test(g); }); }
+  function cls() { var a = classes(), n = val('cls'); return a.filter(function (c) { return c.n === n; })[0] || a[0] || null; }
+  // クラスの選択肢。学年か会場が変わったときだけ作り直す
+  function drawClass() {
+    var box = $('#tk-clsbox'), a = classes(), now = cls(); $('#tk-cls').hidden = a.length < 2; box.textContent = ''; if (a.length < 2) return;
+    a.forEach(function (c) { var l = el('label', 'tk-opt'), i = el('input'), s = el('span'); i.type = 'radio'; i.name = 'cls'; i.value = c.n; i.checked = c === now; s.appendChild(el('b', '', c.n)); s.appendChild(el('small', '', c.s)); l.appendChild(i); l.appendChild(s); box.appendChild(l); });
+  }
   function list() { // 日本の日付で、明後日から
-    var place = val('place'), g = val('grade'), t = (TIMES[place] || {})[group(g)], out = [];
-    if (!t || (place === '大和' && g === '高校生以上')) return out;
+    var place = val('place'), c = cls(), t = c && c.t, out = [];
+    if (!t) return out;
     var d = new Date(Date.now() + 9 * 36e5), first = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
     var from = rule.start ? Math.max(first + 2 * 864e5, Date.parse(rule.start + 'T00:00:00Z')) : first + 2 * 864e5;
     for (var i = 0; i < rule.span; i++) {
@@ -53,17 +66,17 @@
   function drawDays() {
     var box = $('#tk-daybox'), note = $('#tk-daynote'), place = val('place'), g = val('grade'), had = $$('[name="day"]:checked').map(function (e) { return e.value; }), consult = !!$('[name="consult"]:checked');
     box.textContent = ''; note.hidden = true; box.classList.toggle('is-trial', place === '平塚');
-    var wait = $('#tk-days .tk-hint'); wait.hidden = !(place && g); wait.textContent = '3つまで選べます。練習が休みの日と重なったときは、別の日をご案内します。';
+    var wait = $('#tk-days .tk-hint'); wait.hidden = !(place && g); wait.textContent = '日にちは、3つまで選べます。練習が休みの日と重なったときは、別の日をご案内します。';
     if (place === '平塚') { drawTrials(box, note, wait, had, consult); return; }
     if (!place || !g) { note.textContent = (g ? '会場' : place ? '学年' : '学年と会場') + 'を選ぶと、日にちが出ます。'; note.hidden = false; return; }
-    var a = list();
+    var a = list(), c = cls();
     if (!a.length) { wait.hidden = true; note.textContent = place === '大和' && g === '未就学' ? '小学校に入る前のお子さまのクラスは、秦野の土曜にあります。大和をご希望の方は、このまま送ってください。ご相談のうえ決めます。' : place === '大和' && g === '高校生以上' ? '高校生以上の方のクラスは、秦野にあります。大和をご希望の方は、このまま送ってください。ご相談のうえ決めます。' : '日にちは、メールでご相談して決めます。このまま送ってください。'; note.hidden = false; return; }
     a.forEach(function (d) {
-      var l = el('label', 'tk-opt'), i = el('input'), s = el('span'), b = el('b', '', d.md); i.type = 'checkbox'; i.name = 'day'; i.value = d.date + ' ' + d.a; i.checked = had.indexOf(i.value) >= 0;
-      i.setAttribute('aria-label', d.md + '（' + d.y + '）' + d.a + 'から' + d.b + 'まで'); b.appendChild(el('i', '', d.y)); s.appendChild(b); s.appendChild(el('small', '', d.a + '–' + d.b)); l.appendChild(i); l.appendChild(s); box.appendChild(l);
+      var l = el('label', 'tk-opt'), i = el('input'), s = el('span'), b = el('b', '', d.md); i.type = 'checkbox'; i.name = 'day'; i.value = d.date + ' ' + d.a + ' ' + c.n; i.checked = had.some(function (h) { return h.slice(0, 10) === d.date; });
+      i.setAttribute('aria-label', d.md + '（' + d.y + '）' + d.a + 'から' + d.b + 'まで'); i.setAttribute('data-text', d.md + '（' + d.y + '）' + d.a + '〜' + d.b + ' ' + c.n); b.appendChild(el('i', '', d.y)); s.appendChild(b); s.appendChild(el('small', '', d.a + '–' + d.b)); l.appendChild(i); l.appendChild(s); box.appendChild(l);
     });
     box.appendChild(talk(consult));
-    if (place === '秦野' && /^小[1-4]$/.test(g)) { note.textContent = '土曜の16:30から17:45には、小学4年生までの「総合クラス」もあります。こちらがよい方は、「質問・伝えておきたいこと」に書いてください。'; note.hidden = false; }
+    if (g === '未就学') { note.textContent = '小学校に入る前のお子さまは、土曜の「総合クラス」を体験します。'; note.hidden = false; }
     limit();
   }
   function talk(on) { var l = el('label', 'tk-opt tk-wide'), i = el('input'), s = el('span', '', 'この中に行ける日がない・相談したい'); i.type = 'checkbox'; i.name = 'consult'; i.checked = on; l.appendChild(i); l.appendChild(s); return l; }
@@ -126,7 +139,7 @@
     $('#tk-memo').placeholder = q ? '' : 'ケガや体調のこと、いましているスポーツなど';
     var memo = $('#tk-memobox'), contact = $('#tk-contact'); if (q) contact.parentNode.insertBefore(memo, contact); else $('#tk-know').after(memo);
     $('#tk-contact .tk-no span').textContent = q ? '2' : '4'; $('#tk-memono').hidden = !q; $('.tk-send b').textContent = q ? '質問を送る' : '体験を申し込む';
-    drawDays(); progress();
+    drawClass(); drawDays(); progress();
   }
 
   /* ---------- 足りないところ ---------- */
@@ -157,7 +170,7 @@
     var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 45000);
     return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b), signal: c ? c.signal : undefined, redirect: 'follow' }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
   }
-  function dayText() { return $$('[name="day"]:checked').map(function (e) { return e.getAttribute('data-text') || e.getAttribute('aria-label').replace(/から.*/, '〜'); }).join('\n'); }
+  function dayText() { return $$('[name="day"]:checked').map(function (e) { return e.getAttribute('data-text'); }).join('\n'); }
   function done(b, r) {
     var d = document.getElementById('tk-done'), dl = $('dl', d), q = b.kind === '質問'; dl.textContent = '';
     function row(k, v) { if (v) { dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); } }
@@ -183,7 +196,7 @@
   form.addEventListener('change', function (e) {
     var t = e.target; if (!started) { started = true; track('taiken_form_start', { form_kind: kind() }); }
     var h = t.closest('.tk-bad'); if (h) unmark(h);
-    if (t.name === 'kind') mode(); else if (t.name === 'place' || t.name === 'grade') drawDays();
+    if (t.name === 'kind') mode(); else if (t.name === 'place' || t.name === 'grade') { drawClass(); drawDays(); } else if (t.name === 'cls') drawDays();
     if (t.name === 'day') { var sib = t.closest('.tk-tcls'); if (sib && t.checked) $$('[name="day"]', sib).forEach(function (x) { if (x !== t) x.checked = false; }); limit(); var c = $('[name="consult"]'); if (c && t.checked) c.checked = false; } if (t.name === 'consult' && t.checked) { $$('[name="day"]:checked').forEach(function (x) { x.checked = false; }); limit(); }
     progress();
   });

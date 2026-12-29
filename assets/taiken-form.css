@@ -59,6 +59,14 @@
 .tk-days .tk-opt i,.tk-tdate i{margin-left:5px;font:700 14px/1 var(--font-sans)}
 .tk-days .tk-opt small{font:600 13px/1.4 var(--font-num);letter-spacing:0;white-space:nowrap}
 .tk-days .tk-wide{grid-column:1/-1}.tk-days .tk-wide>span{min-height:52px;font-weight:700}
+/* クラスを選ぶ（小学生） */
+.tk-cls{margin-bottom:20px}
+.tk-cls__t{margin-bottom:8px;font-size:16px;font-weight:700}
+.tk-cls .tk-opts{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+.tk-cls .tk-opt b{font:700 clamp(15px,4.2vw,17px)/1.5 var(--font-sans)}
+.tk-cls .tk-opt small{white-space:normal}
+.tk-cls .tk-opt>span{height:100%}
+@media (max-width:599.98px){.tk-cls .tk-opt:last-child:nth-child(odd){grid-column:1/-1}}
 /* 日にちの決まった体験会（平塚）。1行が1日、横にクラスが並ぶ */
 .tk-days .tk-opts.is-trial{grid-template-columns:minmax(0,1fr)}
 .tk-tday{display:grid;grid-template-columns:clamp(74px,20vw,104px) minmax(0,1fr);align-items:stretch;gap:8px}

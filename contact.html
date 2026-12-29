@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
-<link rel="stylesheet" href="assets/taiken-form.css?v=20261229f5">
+<link rel="stylesheet" href="assets/taiken-form.css?v=20261229f6">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Google tag (gtag.js) -->
@@ -114,7 +114,11 @@
           </fieldset>
 
           <fieldset class="tk-step tk-days" id="tk-days" data-only="体験"><legend><span class="tk-no"><span>3</span></span>行きたい日</legend>
-            <p class="tk-hint" hidden>3つまで選べます。練習が休みの日と重なったときは、別の日をご案内します。</p>
+            <div class="tk-cls" id="tk-cls" hidden>
+              <p class="tk-cls__t" id="tk-cls-t">クラス</p>
+              <div class="tk-opts" id="tk-clsbox" role="radiogroup" aria-labelledby="tk-cls-t"></div>
+            </div>
+            <p class="tk-hint" hidden>日にちは、3つまで選べます。練習が休みの日と重なったときは、別の日をご案内します。</p>
             <div class="tk-opts" id="tk-daybox"></div>
             <p class="tk-note" id="tk-daynote">学年と会場を選ぶと、日にちが出ます。</p>
           </fieldset>
@@ -272,6 +276,6 @@
 </nav>
 
 <script src="assets/site.js?v=20261229f3" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="assets/taiken-form.js?v=20261229f5" defer></script>
+<script src="assets/taiken-form.js?v=20261229f6" defer></script>
 </body>
 </html>
