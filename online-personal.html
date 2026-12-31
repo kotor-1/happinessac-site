@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>オンラインパーソナル | HappinessAC</title>
-<meta name="description" content="LINE型オンラインパーソナル。月額11,000円（税込）、回数無制限・返信は原則24時間以内。選手・保護者・マスターズ・指導者まで対応します。">
+<meta name="description" content="練習の動画をBANDに投稿すると、週1回まとめて見て、気づいたことと次の練習を返すオンライン指導です。月額5,500円（税込）。短距離・ハードル・跳躍・投てきの10種目、小学生から大人まで。">
 <meta name="theme-color" content="#091A19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HappinessAC">
 <meta property="og:title" content="オンラインパーソナル | HappinessAC">
-<meta property="og:description" content="LINE型オンラインパーソナル。月額11,000円（税込）、回数無制限・返信は原則24時間以内。選手・保護者・マスターズ・指導者まで対応します。">
+<meta property="og:description" content="練習の動画をBANDに投稿すると、週1回まとめて見て、気づいたことと次の練習を返すオンライン指導です。月額5,500円（税込）。短距離・ハードル・跳躍・投てきの10種目、小学生から大人まで。">
 <meta property="og:url" content="https://happinessac.com/online-personal.html">
-<meta property="og:image" content="https://happinessac.com/images/taiken-hero.jpg">
+<meta property="og:image" content="https://happinessac.com/images/online-ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Manrope:wght@500;600;700;800&amp;family=Shippori+Mincho+B1:wght@600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261212r3">
+<link rel="stylesheet" href="assets/taiken-form.css?v=20261229f8">
+<link rel="stylesheet" href="assets/online.css?v=20261231">
 <script>document.documentElement.classList.add('js');</script>
 
 <!-- Google tag (gtag.js) -->
@@ -32,7 +34,6 @@
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
-
 <!-- ヘッダー（PCでは上部に固定し、タブで各ページへ移動） -->
 <header class="site-header" id="top" data-header>
   <div class="container site-header__inner">
@@ -57,70 +58,283 @@
 </header>
 
 <main id="main">
-  <section class="page-head">
-    <div class="container">
-      <ol class="breadcrumb"><li><a href="index.html">トップ</a></li><li aria-current="page">オンラインパーソナル</li></ol>
-      <p class="page-head__en" aria-hidden="true">Online Personal</p>
-      <h1 class="page-head__title"><span><span class="ib">LINE型</span><span class="ib">オンラインパーソナル</span></span></h1>
-      <p class="page-head__lead">陸上競技の悩みを抱える方<strong>全員</strong>が対象。<br class="br-lg">選手・保護者・マスターズ・学校／クラブ指導者まで、状況に合わせて最適化します。</p>
+  <!-- 1枚目：練習の映像と、値段・申し込み。映像は videos/online-practice.mp4（スマホ）と online-practice-l.mp4（パソコン）。data-marks は、左下に出す名前と切りかわる秒 -->
+  <section class="page-head on-hero">
+    <div class="on-hero__grid">
+      <div class="on-reel" data-reel data-end="11.867" data-marks='[["ハードル",0],["走り幅跳び",3.4],["短距離",6.5],["基本の動き",9.7]]'>
+        <video class="on-reel__v" poster="images/online-practice.jpg?v=20261231" width="960" height="600" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="videos/online-practice-l.mp4?v=20261231" type="video/mp4" media="(min-width:960px)"><source src="videos/online-practice.mp4?v=20261231" type="video/mp4"></video>
+        <p class="on-reel__name" aria-hidden="true">ハードル</p>
+        <ol class="on-reel__bar" aria-hidden="true"></ol>
+        <button class="on-reel__btn" type="button" aria-label="動画を止める" hidden><svg class="is-stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg><svg class="is-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.6v12.8L14.4 8z"/></svg></button>
+      </div>
+      <div class="on-hero__copy">
+        <ol class="breadcrumb"><li><a href="index.html">トップ</a></li><li aria-current="page">オンラインパーソナル</li></ol>
+        <p class="page-head__en" aria-hidden="true">Online Personal</p>
+        <h1 class="page-head__title">週1回、<br>動画で練習を見ます。</h1>
+        <p class="page-head__lead">練習の動画をBANDに投稿すると、代表の古藤が<span class="ib">週1回まとめて見て、</span>気づいたことと次の練習を返します。小学生から大人まで、どこに住んでいても始められます。</p>
+        <div class="on-price">
+          <p><span class="on-price__label">月額（税込）</span><span class="price price--lg"><span class="price__num">5,500</span><span class="price__yen">円</span></span></p>
+          <a class="btn btn--primary" href="#apply">申し込む<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="on-events"><b>見る種目</b><span class="ib">短距離</span>、<span class="ib">ハードル</span>、<span class="ib">走り幅跳び</span>、<span class="ib">三段跳び</span>、<span class="ib">走り高跳び</span>、<span class="ib">ジャベリックボール投げ</span>、<span class="ib">ジャベリックスロー</span>、<span class="ib">やり投げ</span>、<span class="ib">円盤投げ</span>、<span class="ib">砲丸投げ</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container online-grid">
-      <aside class="price-card" aria-label="料金とお申し込み">
-        <p class="price-card__label">月額（税込）</p>
-        <p class="price price--lg"><span class="price__num">11,000</span><span class="price__yen">円</span></p>
-        <ul class="price-card__points">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>回数無制限（やりとり自由）</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>返信は原則24時間以内</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>事前にZoomでヒアリング</li>
-        </ul>
-        <div class="price-card__actions">
-          <a class="btn btn--line" href="https://lin.ee/0xMJ03O" target="_blank" rel="noopener">LINEで申し込む<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--on-night" href="contact.html?kind=online#form">フォームで問い合わせ</a>
+  <section class="section" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Weekly</p>
+        <h2 class="section-title" id="flow-title">1週間の流れ</h2>
+      </div>
+      <ol class="steps-row on-steps">
+        <li class="step-card" data-reveal>
+          <p class="step-card__no">01</p>
+          <h3 class="step-card__title">メニューが届く</h3>
+          <p class="step-card__text">今の課題に合う練習を選んで、BANDでお渡しします。</p>
+        </li>
+        <li class="step-card" data-reveal>
+          <p class="step-card__no">02</p>
+          <h3 class="step-card__title">練習して、動画を撮る</h3>
+          <p class="step-card__text">エクササイズ、ドリル、走りなど、その週の練習を撮ります。試合があれば、試合の動画も一緒に見ます。</p>
+        </li>
+        <li class="step-card" data-reveal>
+          <p class="step-card__no">03</p>
+          <h3 class="step-card__title">BANDに投稿する</h3>
+          <p class="step-card__text">動画と、やってみた感想を投稿します。本人でも、保護者の方でもかまいません。</p>
+        </li>
+        <li class="step-card" data-reveal>
+          <p class="step-card__no">04</p>
+          <h3 class="step-card__title">週1回、まとめて返ってくる</h3>
+          <p class="step-card__text">動画は全部見ます。1本ごとではなく、その週の要点をまとめて、次の練習と一緒に返します。返す曜日は、始めるときに決めます。</p>
+        </li>
+      </ol>
+      <p class="on-ask"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5H10l-5.5 4v-14.5Z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/></svg><span>文章での質問は、いつでもどうぞ。BANDのチャットでもかまいません。2〜3日以内にお返事します。</span></p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="sample-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sample</p>
+        <h2 class="section-title" id="sample-title">やりとりの見本</h2>
+        <p class="section-lead">走り幅跳びをしている中学生の例です。名前と内容は、説明のために作ったものです。</p>
+      </div>
+      <div class="on-thread">
+        <div>
+        <p class="on-thread__l">送るもの</p>
+        <article class="on-post">
+          <p class="on-post__head"><b>はるか（中2）</b><span>日曜の夜</span></p>
+          <p>今週の動画です。踏切ドリルの3本目が、いちばん上に上がれた感じがしました。</p>
+          <ul class="on-clips"><li>ミニハードル走 2本</li><li>踏切ドリル 3本</li><li>短い助走の跳躍 2本</li></ul>
+        </article>
         </div>
-        <p class="price-card__note">※LINEに「オンライン希望」と送ってください。24時間以内に返信します。<br>※事前にZoomで希望をヒアリングし、個別プログラムを作成します。</p>
+        <div>
+        <p class="on-thread__l">返ってくるもの</p>
+        <article class="on-post on-post--coach">
+          <p class="on-post__head"><b>古藤コーチ</b><span>火曜</span></p>
+          <p>全部見ました！今週の要点は3つです。</p>
+          <dl class="on-notes">
+            <dt>助走のリズム</dt><dd>ミニハードル走は、リズムも走り方もとても良いですね。幅跳びの助走は、このテンポと速さが合うと思います。</dd>
+            <dt>踏切の高さ</dt><dd>踏切ドリルは、3本目がいちばん押し切れています。ここに、もう少し高さがほしいですね。</dd>
+            <dt>次に試すこと</dt><dd>踏切板は見ないで、歩数とリズムと跳ぶことだけを考えて走ってみてください。</dd>
+          </dl>
+          <p class="on-post__menu">次の1週間のメニュー</p>
+          <ul class="on-menu">
+            <li><b>踏切スキップ</b><small>20m × 3本</small></li>
+            <li><b>歩きながらの踏切</b><small>20m × 3本</small></li>
+            <li><b>短い助走の走り幅跳び</b><small>助走6歩 × 5本</small></li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Rules</p>
+        <h2 class="section-title" id="rules-title">始める前に</h2>
+      </div>
+      <dl class="on-rules">
+        <div><dt>使うもの</dt><dd>無料のアプリ「BAND」を使います。1人に1つ、専用のグループを作るので、ほかの会員には見えません。</dd></div>
+        <div><dt>お返事</dt><dd>動画は全部見て、週1回、要点をまとめて返します。文章での質問には、2〜3日以内にお返事します。</dd></div>
+        <div><dt>未成年の方</dt><dd><strong>保護者の方にも、必ずBANDに入っていただきます。</strong>投稿は、本人でも保護者の方でもかまいません。申し込みは、保護者の方がしてください。</dd></div>
+        <div><dt>お支払い</dt><dd><strong>月額5,500円（税込）</strong>を、毎月前払いでお支払いいただきます。クレジットカード（Square）か銀行振込を選べます。</dd></div>
+        <div><dt>やめるとき</dt><dd>次のお支払い日の3日前までに、BANDかメールで知らせてください。途中でやめた月の返金はありません。</dd></div>
+        <div><dt>お休み</dt><dd>年末年始、お盆、大会の帯同で、返す日がずれることがあります。前もってBANDでお知らせします。</dd></div>
+        <div><dt>安全のために</dt><dd>痛みがあるときは練習を止めて、病院で診てもらってください。ハードルや投てきは、使ってよい場所で、まわりに人がいないことを確かめてから行ってください。小中学生は、大人がついてください。</dd></div>
+        <div><dt>動画の扱い</dt><dd>いただいた動画は、指導のために使います。ほかで使いたいときは、前もってお聞きします。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="coach-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coach</p>
+        <h2 class="section-title" id="coach-title">見るのは、代表の古藤です</h2>
+      </div>
+      <div class="on-coach">
+        <article class="coach">
+          <p class="coach__role">REPRESENTATIVE</p>
+          <h3 class="coach__name">古藤 涼平</h3>
+          <p class="coach__title">HappinessAC代表／JAAFジュニアコーチ</p>
+          <p class="coach__text">2025年の全国小学生陸上で、男子コンバインドAに優勝した選手を指導しました。YouTubeの「VIRDS陸上研究所」で、走りと速さについて話しています。</p>
+          <a class="text-link coach__link" href="https://www.youtube.com/@virds2761" target="_blank" rel="noopener">古藤監督のYouTube<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </article>
+        <div>
+          <h3 class="subhead">オンライン指導で出た記録</h3>
+          <ul class="result-list">
+            <li><small>女子コンバインドB</small><strong>小学5年で県代表</strong></li>
+            <li><small>女子コンバインドB</small><strong>地方大会 優勝</strong></li>
+            <li><small>中学女子ハードル</small><strong>14秒76 → 1ヶ月で 14秒45</strong></li>
+            <li><small>ジャベリックボール投げ</small><strong>半年で 20m → 34m</strong></li>
+          </ul>
+          <p class="on-small">前のサービス（LINE型）での記録です。同じ結果をお約束するものではありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 申し込みフォーム。見た目は assets/taiken-form.css と assets/online.css、動きは assets/online.js。
+       申し込みは、体験フォームと同じスプレッドシートに、種類「質問」で入る（内容の1行目が【オンラインパーソナルの申し込み】） -->
+  <section class="section tk on-apply" id="apply" aria-labelledby="apply-title">
+    <div class="container tk__grid">
+      <aside class="on-after" aria-labelledby="after-title">
+        <h2 id="after-title">申し込んだあと</h2>
+        <ol>
+          <li>確認のメールが、すぐに届きます。</li>
+          <li>お支払いの方法と、BANDの招待をメールでお送りします。</li>
+          <li>BANDに入って、今の記録と目標を書いてください。最初のメニューをお渡しします。</li>
+        </ol>
       </aside>
 
-      <div class="online-main">
-        <p class="eyebrow">Concept</p>
-        <h2 class="section-title">LINEでやりとり自由。<br>“あなた専用”の改善ルートを作ります。</h2>
-        <p class="lead-block" style="margin-top:28px">事前に<span class="mark">Zoomで希望をヒアリング</span>し、課題・環境・目標に合わせて<span class="mark">個別プログラム</span>を作成。その後はLINEで日々のやりとりを行い、改善を積み上げます。</p>
+      <div class="tk__main">
+        <div class="section-head">
+          <p class="eyebrow">Apply</p>
+          <h2 class="section-title" id="apply-title">申し込み</h2>
+        </div>
+        <form id="online-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbxtp1gFVZxlzeNcbvrLtdPYgr0DSsSZI76-ogQ6wX5BolUP2Bnq6LT-rP8WBQXJZhYS/exec">
+          <div class="tk-lane" aria-hidden="true"><div class="tk-lane__track"></div><p class="tk-lane__text">あと6つ</p></div>
 
-        <div class="duo">
-          <div class="box">
-            <p class="box__title">こんな相談が多い</p>
-            <ul class="check-list">
-              <li>指導者がいない／専門的に見てほしい</li>
-              <li>動画を見て改善点を知りたい</li>
-              <li>練習メニューの組み立て方が不安</li>
-              <li>教え子／子どもを伸ばす方法が知りたい</li>
-            </ul>
+          <fieldset class="tk-step tk-grade" id="on-grade"><legend><span class="tk-no"><span>1</span></span>選手の学年</legend>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="radio" name="grade" value="小1" id="on-g1"><span>小1</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小2" id="on-g2"><span>小2</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小3" id="on-g3"><span>小3</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小4" id="on-g4"><span>小4</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小5" id="on-g5"><span>小5</span></label>
+              <label class="tk-opt"><input type="radio" name="grade" value="小6" id="on-g6"><span>小6</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中1" id="on-g7"><span>中1</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中2" id="on-g8"><span>中2</span></label>
+              <label class="tk-opt w2"><input type="radio" name="grade" value="中3" id="on-g9"><span>中3</span></label>
+              <label class="tk-opt w3"><input type="radio" name="grade" value="高校生" id="on-g10"><span>高校生</span></label>
+              <label class="tk-opt w3"><input type="radio" name="grade" value="18歳以上" id="on-g11"><span>18歳以上</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tk-step on-ev" id="on-ev"><legend><span class="tk-no"><span>2</span></span>見てほしい種目</legend>
+            <p class="tk-hint">いくつでも選べます。</p>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="checkbox" name="event" value="短距離" id="on-e1"><span>短距離</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="ハードル" id="on-e2"><span>ハードル</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="走り幅跳び" id="on-e3"><span>走り幅跳び</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="三段跳び" id="on-e4"><span>三段跳び</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="走り高跳び" id="on-e5"><span>走り高跳び</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="ジャベリックボール投げ" id="on-e6"><span><span><span class="ib">ジャベリック</span><span class="ib">ボール投げ</span></span></span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="ジャベリックスロー" id="on-e7"><span><span><span class="ib">ジャベリック</span><span class="ib">スロー</span></span></span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="やり投げ" id="on-e8"><span>やり投げ</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="円盤投げ" id="on-e9"><span>円盤投げ</span></label>
+              <label class="tk-opt"><input type="checkbox" name="event" value="砲丸投げ" id="on-e10"><span>砲丸投げ</span></label>
+            </div>
+          </fieldset>
+
+          <div class="tk-step" id="on-contact">
+            <h3 class="tk-q"><span class="tk-no"><span>3</span></span>お名前と連絡先</h3>
+            <p class="tk-hint" id="on-minor">高校生までの方は、保護者の方が申し込んでください。</p>
+            <div class="tk-field"><label for="on-name" id="on-name-l">選手のお名前（ひらがな）</label><input id="on-name" type="text" maxlength="40" autocomplete="off"></div>
+            <div class="tk-field" id="on-guardian-f"><label for="on-guardian">保護者の方のお名前</label><input id="on-guardian" type="text" maxlength="40" autocomplete="name"></div>
+            <div class="tk-field"><label for="on-mail" id="on-mail-l">メールアドレス</label><input id="on-mail" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+            <div class="tk-field"><label for="on-memo">今の記録や目標、ケガのことなど<small>書かなくてもかまいません</small></label><textarea id="on-memo" maxlength="700"></textarea></div>
           </div>
-          <div class="box">
-            <p class="box__title">対応スタイル</p>
-            <ul class="check-list">
-              <li>回数無制限（やりとり自由）</li>
-              <li>原則<strong>24時間以内</strong>に返信</li>
-              <li>動画添削／メニュー設計／指導相談</li>
-              <li>状況に応じて優先順位を整理</li>
-            </ul>
+
+          <fieldset class="tk-step tk-know" id="on-know"><legend>どこで知りましたか</legend>
+            <p class="tk-hint">答えなくてもかまいません。</p>
+            <div class="tk-opts">
+              <label class="tk-opt"><input type="radio" name="know" value="YouTube" id="on-k1"><span>YouTube</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="Instagram" id="on-k2"><span>Instagram</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="検索" id="on-k3"><span>検索</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="知り合い" id="on-k4"><span>知り合い</span></label>
+              <label class="tk-opt"><input type="radio" name="know" value="そのほか" id="on-k5"><span>そのほか</span></label>
+            </div>
+          </fieldset>
+
+          <div class="tk-step" id="on-agreebox">
+            <h3 class="tk-q"><span class="tk-no"><span>4</span></span>申し込みの内容</h3>
+            <div class="on-confirm">
+              <dl>
+                <div><dt>内容</dt><dd>週1回の動画へのフィードバック（要点をまとめてお返しします）、メニュー、文章での質問</dd></div>
+                <div><dt>料金</dt><dd><b>月額5,500円</b>（税込）。やめるまで、毎月続きます</dd></div>
+                <div><dt>お支払い</dt><dd>前払い。クレジットカード（Square）か銀行振込。申し込みのあとに、メールでご案内します</dd></div>
+                <div><dt>始まる日</dt><dd>お支払いを確認した日から</dd></div>
+                <div><dt>やめるとき</dt><dd>次のお支払い日の3日前までに知らせてください。途中でやめた月の返金はありません</dd></div>
+              </dl>
+              <label class="tk-agree"><input type="checkbox" id="on-agree"><span>この内容と、下の利用規約を確認しました</span></label>
+            </div>
           </div>
+          <details class="on-doc" id="terms"><summary>利用規約</summary>
+            <div class="on-doc__in">
+                  <h3>第1条　サービスの内容</h3><ol><li>HappinessAC（代表 古藤涼平。以下「当クラブ」）のオンラインパーソナルは、会員がBANDに投稿した動画と文章をもとに、陸上競技の練習について助言し、練習メニューをお渡しするサービスです。</li><li>動画へのフィードバックは週1回です。文章での質問は、いつでも受け付け、2〜3日以内を目安にお返事します。</li><li>見る種目は、短距離、ハードル、走り幅跳び、三段跳び、走り高跳び、ジャベリックボール投げ、ジャベリックスロー、やり投げ、円盤投げ、砲丸投げです。</li></ol>
+                  <h3>第2条　申し込み</h3><ol><li>この規約に同意し、申込フォームから申し込んでください。当クラブが申し込みを受け、最初のお支払いを確認したときに、契約が成り立ちます。</li><li>未成年の方は、保護者の方が申し込んでください。保護者の方にも、BANDのグループに入っていただきます。</li><li>内容によっては、お申し込みをお断りすることがあります。</li></ol>
+                  <h3>第3条　料金とお支払い</h3><ol><li>料金は月額5,500円（税込）で、前払いです。</li><li>最初にお支払いいただいた日を基準に、毎月同じ日に1か月分をお支払いください。同じ日がない月は、その月の最後の日とします。</li><li>お支払いは、クレジットカード（Square）か銀行振込です。振込の手数料は、会員のご負担です。</li><li>お支払いを確認できないときは、確認できるまでサービスを止めることがあります。</li></ol>
+                  <h3>第4条　期間とやめ方</h3><ol><li>契約は1か月ごとです。やめる連絡がなければ、次の1か月も続きます。</li><li>やめるときは、次のお支払い日の3日前までに、BANDかメールで知らせてください。支払いずみの期間の最後の日で終わります。連絡がそれより遅いときは、次の1か月分の料金がかかります。</li><li>途中でやめた月の料金は、日割りにせず、返金もしません。当クラブの都合でサービスを提供できなかったときは、この限りではありません。</li></ol>
+                  <h3>第5条　フィードバック</h3><ol><li>1週間に投稿された動画をすべて見て、週1回、要点をまとめてお返しします。動画1本ごとのお返事ではありません。返す曜日は、始めるときに決めます。</li><li>年末年始、お盆、大会の帯同、体調不良などで、お返事の日がずれることがあります。前もって分かるときは、BANDでお知らせします。</li><li>ただし、練習と関係のない動画や、長すぎる動画は、見られないことがあります。</li></ol>
+                  <h3>第6条　守っていただくこと</h3><ol><li>申し込みのときは、正しい情報を知らせてください。ケガや病気があるときは、それも知らせてください。</li><li>痛みや違和感があるときは練習をせず、必要なときは医師に診てもらってください。</li><li>ハードルや投てきなどの練習は、使ってよい場所で、まわりの安全を確かめてから行ってください。小学生と中学生は、大人がいる所で行ってください。</li><li>動画にほかの人が写るときは、その人の同意をもらってください。</li><li>お渡ししたメニューやフィードバックの文章を、売ったり、当クラブの同意なく公開したりしないでください。</li></ol>
+                  <h3>第7条　してはいけないこと</h3><p>法律や社会のきまりに反すること、ほかの人の権利を侵害すること、当クラブやほかの会員に迷惑をかけること、会員の資格をほかの人に譲ったり貸したりすること。</p>
+                  <h3>第8条　責任</h3><ol><li>このサービスは、記録の更新や入賞などの結果を約束するものではありません。</li><li>このサービスは、ケガや病気の診断や治療ではありません。</li><li>当クラブの過失（重い過失を除きます）で会員に損害が生じたときの賠償は、その会員が支払った1か月分の料金を上限とします。当クラブの故意や重い過失による損害には、この上限はありません。</li><li>BANDなど、当クラブ以外のサービスの不具合による遅れや中断については、当クラブに過失がないかぎり、責任を負いません。</li></ol>
+                  <h3>第9条　個人情報と動画</h3><ol><li>いただいたお名前、連絡先、学年、記録、動画などは、このサービスの提供と会員の管理に使います。</li><li>同意なく、ほかの人に渡すことはありません。法律で決められているときは除きます。</li><li>動画や記録を、指導のほかで使いたいときは、前もって同意をいただきます。</li></ol>
+                  <h3>第10条　著作権</h3><p>お渡しするメニューやフィードバックの文章などの著作権は、当クラブにあります。会員は、自分の競技のために使えます。</p>
+                  <h3>第11条　内容の変更と終了</h3><p>内容や料金を変えるときや、サービスを終えるときは、前もってBANDでお知らせします。変更に同意できないときは、第4条のとおり、やめることができます。</p>
+                  <h3>第12条　利用の停止</h3><p>この規約に反したとき、お支払いが遅れ、連絡をしても支払われないとき、迷惑行為があったとき、反社会的勢力と分かったときは、利用を止めることがあります。</p>
+                  <h3>第13条　規約の変更</h3><p>この規約を変えるときは、変える内容と始まる日を、前もってBANDでお知らせします。</p>
+                  <h3>第14条　法律と裁判所</h3><p>この規約は、日本の法律に従います。争いになったときは、当クラブの所在地を管轄する裁判所を、第一審の専属的な裁判所とします。</p>
+              <p style="margin-top:18px">2026年12月31日</p>
+            </div>
+          </details>
+          <details class="on-doc" id="law"><summary>特定商取引法にもとづく表記</summary>
+            <div class="on-doc__in"><dl>
+                  <div><dt>販売業者</dt><dd>HappinessAC（代表 古藤涼平）</dd></div>
+                  <div><dt>所在地・電話番号</dt><dd>ご請求があれば、メールですぐにお知らせします</dd></div>
+                  <div><dt>メール</dt><dd>happiness.ac1@gmail.com</dd></div>
+                  <div><dt>料金</dt><dd>月額5,500円（税込）</dd></div>
+                  <div><dt>ほかにかかるもの</dt><dd>動画を送るときの通信料、銀行振込の手数料</dd></div>
+                  <div><dt>お支払いの方法</dt><dd>クレジットカード（Square）、銀行振込</dd></div>
+                  <div><dt>お支払いの時期</dt><dd>前払いです。最初は申し込みのあと、2回目からは毎月、最初にお支払いいただいた日と同じ日です</dd></div>
+                  <div><dt>始まる時期</dt><dd>お支払いを確認したら、すぐにBANDへご招待し、その日から始まります</dd></div>
+                  <div><dt>続く期間</dt><dd>やめる連絡をいただくまで、1か月ごとに自動で続きます</dd></div>
+                  <div><dt>やめるとき</dt><dd>次のお支払い日の3日前までに、BANDかメールで知らせてください。途中でやめた月の返金はありません</dd></div>
+            </dl></div>
+          </details>
+
+          <div class="tk-hp" aria-hidden="true"><label>ここには何も入れないでください<input type="text" name="homepage" tabindex="-1" autocomplete="off"></label></div>
+          <p class="tk-err" id="on-fail" role="alert" hidden></p>
+          <button class="btn btn--primary tk-send" type="submit"><b>月5,500円で申し込む</b></button>
+          <p class="tk-small">ここでは、お支払いはまだありません。いただいた情報は、このサービスのご案内と指導にだけ使います。</p>
+          <noscript><p class="tk-note">このフォームが動かないときは、下の「LINEで質問する」からご連絡ください。</p></noscript>
+        </form>
+
+        <div class="tk-done" id="on-done" hidden>
+          <h2 tabindex="-1">申し込みを受け付けました</h2>
+          <p class="tk-text" id="on-next"></p>
+          <dl></dl>
+          <p class="tk-text" id="on-mailnote"></p>
         </div>
 
-        <p class="subhead-en">Results</p>
-        <h3 class="subhead">オンライン指導の実績</h3>
-        <ul class="result-list">
-          <li><small>女子コンバインドB</small><strong>小学5年で県代表</strong></li>
-          <li><small>女子コンバインドB</small><strong>地方大会 優勝</strong></li>
-          <li><small>中学女子ハードル</small><strong>14秒76 → 1ヶ月で 14秒45</strong></li>
-          <li><small>ジャベリックボール投げ</small><strong>半年で 20m → 34m</strong></li>
-        </ul>
-
-        <div class="for-box">
-          <p class="box__title">WHO IS THIS FOR?</p>
-          <p style="margin-top:8px">「今の環境で伸ばしたい」すべての人へ。<br>競技者はもちろん、<strong>保護者</strong>・<strong>マスターズ</strong>・<strong>指導者</strong>も歓迎です。</p>
+        <div class="tk-other">
+          <p>申し込む前に聞きたいことがあるときは、LINEでどうぞ。</p>
+          <a class="btn btn--line" href="https://lin.ee/0xMJ03O" target="_blank" rel="noopener">LINEで質問する</a>
         </div>
       </div>
     </div>
@@ -189,6 +403,7 @@
   </ul>
 </nav>
 
+<script src="assets/online.js?v=20261231" defer></script>
 <script src="assets/site.js?v=20261229f3" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
